@@ -1,0 +1,38 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'org.example'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.seleniumhq.selenium:selenium-java:4.31.0'
+    implementation 'io.github.bonigarcia:webdrivermanager:5.7.0'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.0'
+}
+
+application {
+    mainClass = 'org.example.Main'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+// ✅ Your custom task (CORRECT PLACE)
+tasks.register('prepareDocs', Copy) {
+    description = 'Copies HTML, CSS, and images to the docs folder.'
+    group = 'documentation'
+
+    from('src/main/resources/website') {
+        include '**/*.html', '**/*.css', '**/*.js',
+                '**/*.png', '**/*.jpg', '**/*.jpeg',
+                '**/*.gif', '**/*.svg'
+    }
+    into("$rootDir/docs")
+}
